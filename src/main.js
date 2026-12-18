@@ -2,6 +2,7 @@ import { initTheme, toggleTheme, updateThemeButton } from "./components/theme.js
 import { renderSidebar } from "./components/sidebar.js";
 import { handleRoute } from "./components/router.js";
 import { initStickyNav } from "./utils/sticky-nav.js";
+import { initLearningAids, applyPageAids } from "./utils/learning-aids.js";
 import { getLang, setLang, t, SUPPORTED_LANGS } from "../books/design-patterns/explanations/i18n.js";
 
 function updateStaticChromeLabels() {
@@ -67,8 +68,10 @@ function initLanguageSwitcher() {
       updateThemeButton();
       const sidebar = document.getElementById("app-sidebar");
       const content = document.getElementById("main-content-area");
-      renderSidebar(sidebar, window.location.hash || "#/");
+      const hash = window.location.hash || "#/";
+      renderSidebar(sidebar, hash);
       handleRoute(content);
+      applyPageAids(content, hash);
     });
   });
 
@@ -93,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initMobileSidebar();
   initLanguageSwitcher();
+  initLearningAids();
 
   const themeBtn = document.getElementById("theme-toggle-btn");
   if (themeBtn) {
@@ -111,6 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
     contentArea.querySelectorAll(".pe-section-jump-nav, .pe-catalog-toolbar, .pe-filter-bar").forEach((el) => {
       initStickyNav(el);
     });
+    applyPageAids(contentArea, hash);
   }
 
   window.addEventListener("hashchange", onRouteChange);

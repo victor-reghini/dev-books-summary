@@ -32,6 +32,17 @@ A interface segue o estilo visual e interativo de [learning-design-patterns](htt
 
 ---
 
+## Recursos de Aprendizagem
+
+- **Continue de onde parou**: cartão automático na Estante Principal para retomar o último capítulo ou padrão visitado.
+- **Barra de progresso de leitura**: indicador contínuo no topo da página acompanhando o avanço da leitura do capítulo.
+- **Tempo estimado de leitura**: badge automático calculado sobre o texto de cada capítulo (quando não exibido nativamente).
+- **Atalhos de teclado**: `←` e `→` navegam entre capítulos/padrões e `/` foca a busca rápida na barra lateral.
+- **Conclusão ao final do capítulo**: botão sincronizado para marcar como estudado também no rodapé do capítulo.
+- **Botão voltar ao topo**: retorno rápido em capítulos longos, com suporte a preferência de movimento reduzido.
+
+---
+
 ## Estrutura do Repositório
 
 Seguindo a regra de modularidade do projeto, cada livro reside em sua própria pasta independente com subpastas dedicadas para explicações, exemplos e exercícios:

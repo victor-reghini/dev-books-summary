@@ -230,6 +230,7 @@ test("Anti-Slop Gate (R-02): nenhum arquivo de conteúdo Clean Code, Grokking Al
     "src/components/node-views.js",
     "src/components/router.js",
     "src/components/sidebar.js",
+    "src/utils/learning-aids.js",
     "books/clean-code/explanations/part1-foundations.js",
     "books/clean-code/explanations/part2-design.js",
     "books/clean-code/explanations/part3-architecture.js",
@@ -352,4 +353,22 @@ test("Configuração de SEO: meta tags, OpenGraph e dados estruturados Schema.or
   assert.ok(indexHtml.includes('"@type": "Book"'), "Dados estruturados de Livro (Schema.org) devem estar presentes");
   assert.ok(indexHtml.includes("Robert C. Martin") && indexHtml.includes("Erich Gamma") && indexHtml.includes("Aditya Y. Bhargava"), "Autores dos livros devem estar presentes no JSON-LD");
   assert.ok(indexHtml.includes("James Gosling") && indexHtml.includes("Ryan Dahl"), "Autores de Java e Node devem estar presentes no JSON-LD");
+});
+
+test("Recursos de aprendizagem e acessibilidade visual: módulo learning-aids e stylesheet learning.css integrados", () => {
+  const aidsPath = path.join(rootDir, "src/utils/learning-aids.js");
+  assert.ok(fs.existsSync(aidsPath), "src/utils/learning-aids.js deve existir");
+  const aidsCode = fs.readFileSync(aidsPath, "utf8");
+  assert.ok(aidsCode.includes("export function initLearningAids"), "Deve exportar initLearningAids");
+  assert.ok(aidsCode.includes("export function applyPageAids"), "Deve exportar applyPageAids");
+  for (const langKey of ["pt:", "en:", "es:", "it:", "fr:"]) {
+    assert.ok(aidsCode.includes(langKey), `Dicionário de idiomas deve conter ${langKey}`);
+  }
+
+  const mainJs = fs.readFileSync(path.join(rootDir, "src/main.js"), "utf8");
+  assert.ok(mainJs.includes("learning-aids.js"), "src/main.js deve importar learning-aids.js");
+
+  const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
+  assert.ok(indexHtml.includes('/src/styles/learning.css'), "index.html deve vincular /src/styles/learning.css");
+  assert.ok(fs.existsSync(path.join(rootDir, "src/styles/learning.css")), "src/styles/learning.css deve existir");
 });
